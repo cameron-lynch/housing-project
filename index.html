@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2024 Indiana Housing Market</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(to right, #eef2f3, #dfe9f3);
+            color: #222;
+            padding-bottom: 90px;
+        }
+
+        .page {
+            max-width: 1650px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        p {
+            max-width: 1100px;
+            line-height: 1.4;
+        }
+
+        a {
+            color: #1d5f8f;
+            font-weight: bold;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 950px 1fr;
+            gap: 65px;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        .chart-box {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+        }
+
+        .side-panel {
+            width: 100%;
+            padding-left: 10px;
+        }
+
+        .side-panel .chart-box {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        svg {
+            background-color: white;
+        }
+
+        #barChart {
+            width: 100%;
+            height: 500px;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: white;
+            border: 1px solid #333;
+            padding: 8px;
+            display: none;
+            pointer-events: none;
+            font-size: 13px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        #countyTitle {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .copyright {
+            position: fixed;
+            right: 20px;
+            bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: #111;
+            font-weight: bold;
+            background: linear-gradient(to right, #eef2f3, #dfe9f3);
+            padding: 8px 10px;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        .copyright img {
+            width: 55px;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>2024 Indiana Housing Market - Top 25 Most Expensive Counties</h1>
+
+    <p>
+        This interactive D3 visualization compares median home prices and median square footage
+        across the top 25 most expensive counties in Indiana. Each circle represents one county.
+        Larger circles represent counties with larger populations.
+    </p>
+
+    <p class="note">
+        Data represents estimated 2024 housing market values compiled for visualization purposes.
+        Click any county circle to view a county-specific bar chart.
+    </p>
+
+    <p>
+        <a href="documentation.html">View Project Documentation</a>
+    </p>
+
+    <div class="dashboard">
+        <div class="chart-box">
+            <svg id="scatterPlot" width="950" height="600"></svg>
+        </div>
+
+        <div class="side-panel">
+            <h2 id="countyTitle">Click a county to view details</h2>
+
+            <div class="chart-box">
+                <svg id="barChart" width="560" height="500"></svg>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="copyright">
+    <img src="data/IU%20Logo%20-%20no%20background.jpg" alt="IU Logo">
+    <div>
+        <div>© Cameron Lynch</div>
+        <div>IU Indianapolis</div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>

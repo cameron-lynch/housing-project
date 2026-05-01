@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Documentation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(to right, #eef2f3, #dfe9f3);
+            color: #222;
+            padding-bottom: 100px;
+        }
+
+        .page {
+            max-width: 1450px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        h1, h2 {
+            color: #222;
+        }
+
+        p, li {
+            line-height: 1.5;
+        }
+
+        a {
+            color: #1d5f8f;
+            font-weight: bold;
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(400px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+        }
+
+        .wide {
+            grid-column: span 2;
+        }
+
+        iframe {
+            width: 800px;
+            height: 450px;
+            max-width: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .copyright {
+            position: fixed;
+            right: 20px;
+            bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: #111;
+            font-weight: bold;
+            background: linear-gradient(to right, #eef2f3, #dfe9f3);
+            padding: 8px 10px;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        .copyright img {
+            width: 55px;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>Indiana Housing Market Visualization Documentation</h1>
+
+    <p>
+        <a href="index.html">Back to Visualization</a>
+    </p>
+
+    <div class="doc-grid">
+
+        <div class="section">
+            <h2>Project Overview</h2>
+            <p>
+                This project explores the 2024 Indiana housing market by comparing the top 25 most expensive counties.
+                The visualization focuses on how median home price relates to median square footage and county population.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Dataset Description</h2>
+            <p>
+                The dataset includes county-level housing information for Indiana. The attributes used in the project are
+                county name, median home price, median square footage, bedrooms, bathrooms, and population. The data represents
+                estimated 2024 values compiled for visualization purposes.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Design Process</h2>
+            <p>
+                I started with the question: which Indiana counties are the most expensive, and how do price, square footage,
+                and population compare? I chose a scatterplot because it allows two numeric variables to be compared at the
+                same time. After testing the initial design, I added a clickable detail chart so users could explore each county
+                more directly.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Design Rationale</h2>
+            <ul>
+                <li>The x-axis shows median square footage because home size is a major housing variable.</li>
+                <li>The y-axis shows median home price because price is the main focus of the visualization.</li>
+                <li>Circle size represents population so larger counties visually stand out.</li>
+                <li>Different colors separate counties and make the scatterplot easier to scan.</li>
+                <li>The bar chart gives a focused view of one county after it is clicked.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Interaction Design</h2>
+            <p>
+                Users can hover over a county to see a tooltip with housing details. Users can also click any county circle
+                to update the bar chart on the side of the page. This creates an overview-and-detail design: the scatterplot
+                gives the big picture, while the bar chart gives more specific county information.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Findings</h2>
+            <p>
+                The visualization shows that higher-priced counties often also have larger median square footage.
+                Hamilton County stands out as one of the highest-priced counties. Boone, Hendricks, Hancock, and Porter also
+                appear near the higher end of the price range. The clickable detail chart makes it easier to compare one county
+                at a time without overcrowding the scatterplot.
+            </p>
+        </div>
+
+        <div class="section wide">
+            <h2>Video Demonstration</h2>
+            <p>
+                This section will contain the embedded 2-4 minute YouTube video demonstration. After recording and uploading
+                the video, replace the placeholder video link below with the YouTube embed link.
+            </p>
+
+            <iframe src="https://www.youtube.com/embed/-Gv9B2IwGaE" allowfullscreen></iframe>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="copyright">
+    <img src="data/IU%20Logo%20-%20no%20background.jpg" alt="IU Logo">
+    <div>
+        <div>© Cameron Lynch</div>
+        <div>IU Indianapolis</div>
+    </div>
+</div>
+
+</body>
+</html>
